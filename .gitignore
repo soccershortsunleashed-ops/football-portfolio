@@ -36,8 +36,8 @@ SUMMARY-FIXES.md
 # Backups (optional - remove this line if you want to include backups)
 # backups/
 
-# Large video files (optional - uncomment if videos are too large)
-# portfolio/Видео/*.mp4
+# Large video files
+*.mp4
 
 # Environment
 .env
