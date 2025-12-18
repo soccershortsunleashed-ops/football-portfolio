@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио Футболиста</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <div class="controls-panel">
+        <button class="btn btn-primary" onclick="showPreview()" title="Предварительный просмотр перед экспортом">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+            </svg>
+            Предпросмотр
+        </button>
+        <button class="btn btn-primary" onclick="exportToPDF()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7,10 12,15 17,10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Экспорт в PDF
+        </button>
+        <button class="btn btn-primary" onclick="exportPagesAsPNG()" title="Сохранить каждую страницу как отдельное PNG изображение">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21,15 16,10 5,21"/>
+            </svg>
+            Экспорт как PNG
+        </button>
+        <button class="btn btn-secondary" onclick="saveData()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                <polyline points="17 21 17 13 7 13 7 21"/>
+                <polyline points="7 3 7 8 15 8"/>
+            </svg>
+            Сохранить данные
+        </button>
+        <button class="btn btn-secondary" onclick="loadData()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17,8 12,3 7,8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            Загрузить данные
+        </button>
+        <button class="btn btn-secondary" onclick="checkData()" title="Проверить данные в localStorage">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12,6 12,12 16,14"/>
+            </svg>
+            Проверить данные
+        </button>
+    </div>
+
+    <div id="portfolio-container">
+        <!-- СТРАНИЦА 1: Визитная карточка -->
+        <div class="page page-1" id="page1">
+            <div class="page-header">
+                <div class="page-number">01</div>
+                <h1 class="page-title">Player Profile</h1>
+                <div class="accent-line"></div>
+            </div>
+
+            <div class="profile-section">
+                <div class="photo-container">
+                    <div class="photo-frame" id="photoFrame">
+                        <div class="photo-placeholder" id="photoPlaceholder">
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                <circle cx="8.5" cy="8.5" r="1.5"/>
+                                <polyline points="21,15 16,10 5,21"/>
+                            </svg>
+                            <span>Нажмите для загрузки фото</span>
+                        </div>
+                        <img id="playerPhoto" class="player-photo" style="display: none;">
+                    </div>
+                    <input type="file" id="photoInput" accept="image/*" style="display: none;">
+                    <button class="photo-btn" onclick="document.getElementById('photoInput').click()">
+                        Изменить фото
+                    </button>
+                </div>
+
+                <div class="player-info">
+                    <div class="name-section">
+                        <input type="text" class="editable-input name-input" id="playerName" placeholder="Имя Фамилия / First Name Last Name" value="">
+                        <div class="editable-input position-input player-position-input" 
+                             id="playerPosition"
+                             contenteditable="true"
+                             data-placeholder="Выберите позицию / Select Position"></div>
+                    </div>
+
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Дата рождения / Date of Birth</label>
+                            <input type="date" class="editable-input" id="birthDate">
+                        </div>
+                        <div class="info-item">
+                            <label>Возраст / Age</label>
+                            <input type="text" class="editable-input" id="age" placeholder="XX лет / XX years" readonly>
+                        </div>
+                        <div class="info-item">
+                            <label>Гражданство / Nationality</label>
+                            <input type="text" class="editable-input" id="citizenship" placeholder="Страна / Country">
+                        </div>
+                        <div class="info-item">
+                            <label>Рост / Height (см / cm)</label>
+                            <input type="number" class="editable-input" id="height" placeholder="180">
+                        </div>
+                        <div class="info-item">
+                            <label>Вес / Weight (кг / kg)</label>
+                            <input type="number" class="editable-input" id="weight" placeholder="75">
+                        </div>
+                        <div class="info-item">
+                            <label>Рабочая нога / Preferred Foot</label>
+                            <select class="editable-input" id="preferredFoot">
+                                <option value="">Выберите... / Select...</option>
+                                <option value="Правая / Right">Правая / Right</option>
+                                <option value="Левая / Left">Левая / Left</option>
+                                <option value="Обе / Both">Обе / Both</option>
+                            </select>
+                        </div>
+                        <div class="info-item">
+                            <label>Владение ногами / Foot Balance (%)</label>
+                            <input type="text" class="editable-input foot-balance-input" id="footBalance" placeholder="Right 80% / Left 20%">
+                        </div>
+                        <div class="info-item full-width">
+                            <label>Текущий клуб / Current Club</label>
+                            <input type="text" class="editable-input" id="currentClub" placeholder="Название команды / Club Name">
+                        </div>
+                        <div class="info-item full-width">
+                            <label>Лига / League</label>
+                            <input type="text" class="editable-input" id="league" placeholder="Название лиги / League Name">
+                        </div>
+                        <div class="info-item">
+                            <label>Статус контракта / Contract Status</label>
+                            <select class="editable-input" id="contractStatus">
+                                <option value="">Выберите... / Select...</option>
+                                <option value="Действует / Active">Действует / Active</option>
+                                <option value="Свободный агент / Free Agent">Свободный агент / Free Agent</option>
+                            </select>
+                        </div>
+                        <div class="info-item">
+                            <label>Контракт до / Contract Until</label>
+                            <input type="date" class="editable-input" id="contractEnd">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Блок Сезон 2023/24 (Предыдущий) -->
+            <div class="flash-stats previous-season">
+                <h2 class="section-title">
+                    <span class="icon">📊</span>
+                    Сезон 2023/24 / Season 2023/24
+                    <span class="season-badge">Предыдущий / Previous</span>
+                </h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">
+                            <input type="number" class="stat-input" id="matchesPlayed2324" placeholder="0">
+                        </div>
+                        <div class="stat-label">Матчей / Matches</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">
+                            <input type="number" class="stat-input" id="minutesPlayed2324" placeholder="0">
+                        </div>
+                        <div class="stat-label">Минут / Minutes</div>
+                    </div>
+                    <div class="stat-card highlight">
+                        <div class="stat-value">
+                            <input type="number" class="stat-input" id="goals2324" placeholder="0">
+                        </div>
+                        <div class="stat-label">Голов / Goals</div>
+                    </div>
+                    <div class="stat-card highlight">
+                        <div class="stat-value">
+                            <input type="number" class="stat-input" id="assists2324" placeholder="0">
+                        </div>
+                        <div class="stat-label">Ассистов / Assists</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Блок Сезон 2024/25 (Текущий) -->
+            <div class="flash-stats current-season">
+                <h2 class="section-title">
+                    <span class="icon">⚡</span>
+                    Сезон 2024/25 / Season 2024/25
+                    <span class="season-badge current">Текущий / Current</span>
+                </h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">
+                            <input type="number" class="stat-input" id="matchesPlayed2425" placeholder="0">
+                        </div>
+                        <div class="stat-label">Матчей / Matches</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">
+                            <input type="number" class="stat-input" id="minutesPlayed2425" placeholder="0">
+                        </div>
+                        <div class="stat-label">Минут / Minutes</div>
+                    </div>
+                    <div class="stat-card highlight">
+                        <div class="stat-value">
+                            <input type="number" class="stat-input" id="goals2425" placeholder="0">
+                        </div>
+                        <div class="stat-label">Голов / Goals</div>
+                    </div>
+                    <div class="stat-card highlight">
+                        <div class="stat-value">
+                            <input type="number" class="stat-input" id="assists2425" placeholder="0">
+                        </div>
+                        <div class="stat-label">Ассистов / Assists</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-footer">
+                <div class="footer-pattern"></div>
+            </div>
+        </div>
+
+        <!-- СТРАНИЦА 2: Глубокая Аналитика -->
+        <div class="page page-2" id="page2">
+            <div class="page-header">
+                <div class="page-number">02</div>
+                <h1 class="page-title">Performance & Skills</h1>
+                <div class="accent-line"></div>
+            </div>
+
+            <div class="analytics-section">
+                <div class="radar-section">
+                    <h2 class="section-title">Диаграмма навыков / Skills Radar</h2>
+                    <div class="radar-container">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                    <div class="radar-controls">
+                        <div class="skill-input-group">
+                            <label>Атака / Attack</label>
+                            <input type="range" min="0" max="100" value="70" class="skill-slider" data-skill="attack">
+                            <span class="skill-value">70</span>
+                        </div>
+                        <div class="skill-input-group">
+                            <label>Оборона / Defense</label>
+                            <input type="range" min="0" max="100" value="40" class="skill-slider" data-skill="defense">
+                            <span class="skill-value">40</span>
+                        </div>
+                        <div class="skill-input-group">
+                            <label>Пас / Passing</label>
+                            <input type="range" min="0" max="100" value="80" class="skill-slider" data-skill="passing">
+                            <span class="skill-value">80</span>
+                        </div>
+                        <div class="skill-input-group">
+                            <label>Техника / Technique</label>
+                            <input type="range" min="0" max="100" value="85" class="skill-slider" data-skill="technique">
+                            <span class="skill-value">85</span>
+                        </div>
+                        <div class="skill-input-group">
+                            <label>Физика / Physical</label>
+                            <input type="range" min="0" max="100" value="65" class="skill-slider" data-skill="physical">
+                            <span class="skill-value">65</span>
+                        </div>
+                        <div class="skill-input-group">
+                            <label>Скорость / Speed</label>
+                            <input type="range" min="0" max="100" value="75" class="skill-slider" data-skill="speed">
+                            <span class="skill-value">75</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detailed-stats">
+                    <div class="stats-block">
+                        <h3 class="block-title">
+                            <span class="block-icon">🎯</span>
+                            Созидание / Creative
+                        </h3>
+                        <div class="stats-list">
+                            <div class="stat-row">
+                                <span class="stat-name">Ключевые передачи/90 / Key Passes/90</span>
+                                <input type="text" class="stat-value-input" id="keyPasses90" placeholder="0.0">
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-name">Точность в фин. треть (%) / Final Third Accuracy (%)</span>
+                                <input type="text" class="stat-value-input" id="finalThirdAccuracy" placeholder="0">
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-name">Созданные моменты / Big Chances Created</span>
+                                <input type="text" class="stat-value-input" id="bigChancesCreated" placeholder="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats-block">
+                        <h3 class="block-title">
+                            <span class="block-icon">⚽</span>
+                            Атака / Attacking
+                        </h3>
+                        <div class="stats-list">
+                            <div class="stat-row">
+                                <span class="stat-name">Удары в створ (%) / Shots on Target (%)</span>
+                                <input type="text" class="stat-value-input" id="shotsOnTarget" placeholder="0">
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-name">Успешные обводки (%) / Dribble Success (%)</span>
+                                <input type="text" class="stat-value-input" id="dribbleSuccess" placeholder="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats-block">
+                        <h3 class="block-title">
+                            <span class="block-icon">🔄</span>
+                            Владение / Possession
+                        </h3>
+                        <div class="stats-list">
+                            <div class="stat-row">
+                                <span class="stat-name">Точность передач (%) / Pass Accuracy (%)</span>
+                                <input type="text" class="stat-value-input" id="passAccuracy" placeholder="0">
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-name">Потери мяча/90 / Ball Losses/90</span>
+                                <input type="text" class="stat-value-input" id="ballLosses" placeholder="0.0">
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-name">Касания в штрафной / Box Touches</span>
+                                <input type="text" class="stat-value-input" id="boxTouches" placeholder="0">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-footer">
+                <div class="footer-pattern"></div>
+            </div>
+        </div>
+
+        <!-- СТРАНИЦА 3: Видео и История -->
+        <div class="page page-3" id="page3">
+            <div class="page-header">
+                <div class="page-number">03</div>
+                <h1 class="page-title">Video & History</h1>
+                <div class="accent-line"></div>
+            </div>
+
+            <div class="video-section">
+                <h2 class="section-title">
+                    <span class="icon">🎬</span>
+                    Видео-материалы / Video Materials
+                </h2>
+                <div class="video-and-qr">
+                    <div class="video-left">
+                        <div class="video-preview" id="highlightsPreview">
+                            <div class="video-placeholder">
+                                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <polygon points="5,3 19,12 5,21"/>
+                                </svg>
+                                <span>Highlights</span>
+                            </div>
+                            <video id="highlightsVideo" style="display: none;"></video>
+                            <div class="video-cover" id="videoCover">
+                                <img class="video-cover-img" id="videoCoverImg" alt="Video preview">
+                                <div class="video-cover-play">▶</div>
+                            </div>
+                        </div>
+                        <div class="video-description">
+                            <h3>Нарезка лучших моментов</h3>
+                            <p>3–5 минут ярких эпизодов</p>
+                            <input type="url" class="video-url-input" id="highlightsUrl" placeholder="https://youtu.be/XXXXXXXXX">
+                            <input type="file" id="highlightsFile" accept="video/*" style="display: none;">
+                            <button class="blue-btn" onclick="document.getElementById('highlightsFile').click()">Загрузить файл</button>
+                        </div>
+                    </div>
+                    <div class="qr-right">
+                        <div id="videoQrContainer"></div>
+                        <div class="qr-motivation">
+                            Смотреть хайлайты!<br>
+                            Просто нажми на QR код!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="career-section">
+                <h2 class="section-title">
+                    <span class="icon">📈</span>
+                    Хронология карьеры / Career History
+                </h2>
+                <div class="career-table-container">
+                    <table class="career-table" id="careerTable">
+                        <thead>
+                            <tr>
+                                <th>Сезон / Season</th>
+                                <th>Клуб (Лига) / Club (League)</th>
+                                <th>Матчи / Matches</th>
+                                <th>Голы / Goals</th>
+                                <th>Ассисты / Assists</th>
+                                <th>Достижения / Achievements</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="careerTableBody">
+                            <tr class="career-row">
+                                <td><input type="text" class="table-input" placeholder="2023/24"></td>
+                                <td><input type="text" class="table-input" placeholder="Клуб (Лига) / Club (League)"></td>
+                                <td><input type="number" class="table-input small" placeholder="0"></td>
+                                <td><input type="number" class="table-input small" placeholder="0"></td>
+                                <td><input type="number" class="table-input small" placeholder="0"></td>
+                                <td><input type="text" class="table-input" placeholder="Достижения / Achievements"></td>
+                                <td><button class="remove-row-btn" onclick="removeCareerRow(this)">×</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <button class="add-row-btn" onclick="addCareerRow()">
+                        <span>+</span> Добавить сезон / Add Season
+                    </button>
+                </div>
+            </div>
+
+            <div class="page-footer">
+                <div class="footer-pattern"></div>
+            </div>
+        </div>
+
+        <!-- СТРАНИЦА 4: Физика, Ментальность и Контакты -->
+        <div class="page page-4" id="page4">
+            <div class="page-header">
+                <div class="page-number">04</div>
+                <h1 class="page-title">Attributes & Contacts</h1>
+                <div class="accent-line"></div>
+            </div>
+
+            <div class="attributes-grid">
+                <div class="attribute-block fitness-block">
+                        <h3 class="block-title">
+                            <span class="block-icon">💪</span>
+                            Физические данные / Physical Data
+                        </h3>
+                    <div class="fitness-stats">
+                        <div class="fitness-item">
+                            <div class="fitness-icon">🏃</div>
+                            <div class="fitness-info">
+                                <label>Максимальная скорость / Top Speed</label>
+                                <div class="fitness-value-container">
+                                    <input type="text" class="fitness-input" id="topSpeed" placeholder="0.0">
+                                    <span class="unit">км/ч / km/h</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fitness-item">
+                            <div class="fitness-icon">📏</div>
+                            <div class="fitness-info">
+                                <label>Дистанция за матч / Distance per Match</label>
+                                <div class="fitness-value-container">
+                                    <input type="text" class="fitness-input" id="totalDistance" placeholder="0.0">
+                                    <span class="unit">км / km</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fitness-item">
+                            <div class="fitness-icon">⬆️</div>
+                            <div class="fitness-info">
+                                <label>Прыжок в высоту / Jump Height</label>
+                                <div class="fitness-value-container">
+                                    <input type="text" class="fitness-input" id="jumpHeight" placeholder="0">
+                                    <span class="unit">см / cm</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fitness-item">
+                            <div class="fitness-icon">⏱️</div>
+                            <div class="fitness-info">
+                                <label>Спринт 30м / 30m Sprint</label>
+                                <div class="fitness-value-container">
+                                    <input type="text" class="fitness-input" id="sprint30m" placeholder="0.00">
+                                    <span class="unit">сек / sec</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fitness-item">
+                            <div class="fitness-icon">🏃‍♂️</div>
+                            <div class="fitness-info">
+                                <label>Иллинойс тест / Illinois Test</label>
+                                <div class="fitness-value-container">
+                                    <input type="text" class="fitness-input" id="illinoisTest" placeholder="0.00">
+                                    <span class="unit">сек / sec</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fitness-item">
+                            <div class="fitness-icon">↔️</div>
+                            <div class="fitness-info">
+                                <label>Прыжок в длину / Long Jump</label>
+                                <div class="fitness-value-container">
+                                    <input type="text" class="fitness-input" id="longJump" placeholder="0">
+                                    <span class="unit">см / cm</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fitness-item">
+                            <div class="fitness-icon">💪</div>
+                            <div class="fitness-info">
+                                <label>Отжимания / Push-ups</label>
+                                <div class="fitness-value-container">
+                                    <input type="text" class="fitness-input" id="pushUps" placeholder="0">
+                                    <span class="unit">раз / reps</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fitness-item">
+                            <div class="fitness-icon">🏋️</div>
+                            <div class="fitness-info">
+                                <label>Подтягивания / Pull-ups</label>
+                                <div class="fitness-value-container">
+                                    <input type="text" class="fitness-input" id="pullUps" placeholder="0">
+                                    <span class="unit">раз / reps</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="attribute-block health-block">
+                        <h3 class="block-title">
+                            <span class="block-icon">🏥</span>
+                            Травмы и Здоровье / Injuries & Health
+                        </h3>
+                    <div class="health-info">
+                        <div class="health-item">
+                            <label>Серьёзные травмы/операции / Serious Injuries/Operations</label>
+                            <textarea class="health-textarea" id="injuryHistory" placeholder="Описание травм или 'Нет серьёзных травм' / Description or 'No serious injuries'"></textarea>
+                        </div>
+                        <div class="health-status">
+                            <label>Текущее состояние / Current Status</label>
+                            <div class="status-options">
+                                <label class="status-option">
+                                    <input type="radio" name="healthStatus" value="ready" checked>
+                                    <span class="status-badge ready">100% готов / 100% Ready</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="attribute-block skills-block">
+                        <h3 class="block-title">
+                            <span class="block-icon">🌍</span>
+                            Языки и Софт-скиллы / Languages & Soft Skills
+                        </h3>
+                        <div class="languages-container">
+                            <h4>Языки / Languages</h4>
+                        <div class="languages-list" id="languagesList">
+                            <div class="language-item">
+                                <input type="text" class="lang-name" placeholder="Русский / Russian">
+                                <select class="lang-level">
+                                    <option value="native">Родной / Native</option>
+                                    <option value="c2">C2</option>
+                                    <option value="c1">C1</option>
+                                    <option value="b2">B2</option>
+                                    <option value="b1">B1</option>
+                                    <option value="a2">A2</option>
+                                    <option value="a1">A1</option>
+                                </select>
+                                <button class="remove-lang-btn" onclick="removeLanguage(this)">×</button>
+                            </div>
+                        </div>
+                        <button class="add-lang-btn" onclick="addLanguage()">+ Добавить язык / Add Language</button>
+                    </div>
+                    <div class="leadership-container">
+                        <h4>Лидерство / Leadership</h4>
+                        <textarea class="leadership-input" id="leadership" placeholder="Капитан молодёжки / Вице-капитан / Youth Captain / Vice-Captain"></textarea>
+                    </div>
+                </div>
+
+                <div class="attribute-block contacts-block">
+                        <h3 class="block-title">
+                            <span class="block-icon">📞</span>
+                            Контакты / Contacts
+                        </h3>
+                    <div class="contacts-grid">
+                        <div class="contact-section">
+                            <h4>Игрок / Player</h4>
+                            <div class="contact-item">
+                                <label>Телефон / WhatsApp / Phone / WhatsApp</label>
+                                <input type="tel" class="contact-input" id="playerPhone" placeholder="+7 (XXX) XXX-XX-XX">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-footer final-footer">
+                <div class="footer-pattern"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal для предварительного просмотра -->
+    <div id="previewModal" class="preview-modal" style="display: none;">
+        <div class="preview-modal-content">
+            <div class="preview-modal-header">
+                <h2>Предварительный просмотр / Preview</h2>
+                <button class="preview-close-btn" onclick="closePreview()">×</button>
+            </div>
+            <div class="preview-modal-body" id="previewContainer">
+                <!-- Здесь будет предпросмотр -->
+            </div>
+            <div class="preview-modal-footer">
+                <button class="btn btn-secondary" onclick="closePreview()">Закрыть / Close</button>
+                <button class="btn btn-primary" onclick="closePreview(); exportToPDF();">Экспорт в PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,115 @@
+{
+  "profile": {
+    "playerName": "Egor Kovalenko",
+    "playerPosition": "Attacking Midfielder",
+    "birthDate": "2008-06-18",
+    "citizenship": "Russia",
+    "height": "177",
+    "weight": "66.3",
+    "preferredFoot": "Right",
+    "footBalance": "Right 70% / Left 30%",
+    "currentClub": "FC Sochi",
+    "league": "MRO SFF Football Championship 2025 Men",
+    "contractStatus": "Active",
+    "contractEnd": "2025-12-31"
+  },
+  "stats2324": {
+    "matches": "26",
+    "minutes": "1336",
+    "goals": "6",
+    "assists": "5"
+  },
+  "stats2425": {
+    "matches": "15",
+    "minutes": "775",
+    "goals": "",
+    "assists": ""
+  },
+  "skills": {
+    "attack": "78",
+    "defense": "42",
+    "passing": "83",
+    "technique": "74",
+    "physical": "60",
+    "speed": "66"
+  },
+  "detailedStats": {
+    "keyPasses90": "1.12",
+    "finalThirdAccuracy": "54",
+    "bigChancesCreated": "3",
+    "shotsOnTarget": "38",
+    "dribbleSuccess": "62",
+    "passAccuracy": "84",
+    "ballLosses": "7.4",
+    "boxTouches": "2.8"
+  },
+  "heatmap": [
+    "0", "0", "0", "3", "0", "0", "0", "0", "0",
+    "2", "4", "0", "0", "0", "0", "4", "4", "0"
+  ],
+  "videos": {
+    "highlightsUrl": ""
+  },
+  "career": [
+    {
+      "season": "2022",
+      "club": "FC Sochi",
+      "matches": "4",
+      "goals": "",
+      "assists": "",
+      "achievements": ""
+    },
+    {
+      "season": "2023",
+      "club": "FC Sochi",
+      "matches": "26",
+      "goals": "11",
+      "assists": "",
+      "achievements": ""
+    },
+    {
+      "season": "2024",
+      "club": "FC Sochi",
+      "matches": "26",
+      "goals": "6",
+      "assists": "5",
+      "achievements": "Youth League South Bronze Medal"
+    },
+    {
+      "season": "2025",
+      "club": "FC Sochi",
+      "matches": "15",
+      "goals": "",
+      "assists": "",
+      "achievements": ""
+    }
+  ],
+  "fitness": {
+    "topSpeed": "25",
+    "totalDistance": "7",
+    "jumpHeight": "37.6",
+    "sprint30m": "4.19",
+    "illinoisTest": "14.68",
+    "longJump": "236",
+    "pushUps": "26",
+    "pullUps": "13"
+  },
+  "health": {
+    "injuryHistory": "No serious injuries",
+    "status": "ready"
+  },
+  "languages": [
+    {
+      "name": "Russian",
+      "level": "native"
+    },
+    {
+      "name": "English",
+      "level": "b2"
+    }
+  ],
+  "leadership": "Demonstrates leadership qualities through personal example, finding innovative solutions to break down opponent defenses. Inspires the team to take active actions in the final third and motivates teammates to play until the end.",
+  "contacts": {
+    "playerPhone": ""
+  }
+}

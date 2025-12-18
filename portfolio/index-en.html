@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Player Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <div class="controls-panel">
+        <button class="btn btn-primary" onclick="showPreview()" title="Preview before export">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+            </svg>
+            Preview
+        </button>
+        <button class="btn btn-primary" onclick="exportToPDF()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7,10 12,15 17,10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Export to PDF
+        </button>
+        <button class="btn btn-primary" onclick="exportPagesAsPNG()" title="Save each page as separate PNG image">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21,15 16,10 5,21"/>
+            </svg>
+            Export as PNG
+        </button>
+        <button class="btn btn-secondary" onclick="saveData()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                <polyline points="17 21 17 13 7 13 7 21"/>
+                <polyline points="7 3 7 8 15 8"/>
+            </svg>
+            Save Data
+        </button>
+        <button class="btn btn-secondary" onclick="loadData()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17,8 12,3 7,8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            Load Data
+        </button>
+        <button class="btn btn-secondary" onclick="checkData()" title="Check data in localStorage">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12,6 12,12 16,14"/>
+            </svg>
+            Check Data
+        </button>
+        <button class="btn btn-secondary" onclick="testQR()" title="Test QR code generation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <rect x="7" y="7" width="3" height="3"/>
+                <rect x="14" y="7" width="3" height="3"/>
+                <rect x="7" y="14" width="3" height="3"/>
+            </svg>
+            Test QR
+        </button>
+    </div>
+
+    <div id="portfolio-container">
+        <!-- PAGE 1: Player Profile -->
+        <div class="page page-1" id="page1">
+            <div class="page-header">
+                <div class="page-number">01</div>
+                <h1 class="page-title">Player Profile</h1>
+                <div class="accent-line"></div>
+            </div>
+
+            <div class="profile-section">
+                <div class="photo-container">
+                    <div class="photo-frame" id="photoFrame">
+                        <div class="photo-placeholder" id="photoPlaceholder">
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                <circle cx="8.5" cy="8.5" r="1.5"/>
+                                <polyline points="21,15 16,10 5,21"/>
+                            </svg>
+                            <span>Click to upload photo</span>
+                        </div>
+                        <img id="playerPhoto" class="player-photo" style="display: none;">
+                    </div>
+                    <input type="file" id="photoInput" accept="image/*" style="display: none; position: absolute; left: -9999px; opacity: 0; width: 1px; height: 1px; visibility: hidden;">
+                    <button class="photo-btn" onclick="document.getElementById('photoInput').click()">
+                        Change Photo
+                    </button>
+                </div>
+
+                <div class="player-info">
+                    <div class="name-section">
+                        <input type="text" class="editable-input name-input" id="playerName" placeholder="First Name Last Name" value="">
+                        <div class="editable-input position-input player-position-input" 
+                             id="playerPosition"
+                             contenteditable="true"
+                             data-placeholder="Select Position"></div>
+                    </div>
+
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Date of Birth</label>
+                            <input type="date" class="editable-input" id="birthDate">
+                        </div>
+                        <div class="info-item">
+                            <label>Age</label>
+                            <input type="text" class="editable-input" id="age" placeholder="XX years" readonly>
+                        </div>
+                        <div class="info-item">
+                            <label>Nationality</label>
+                            <input type="text" class="editable-input" id="citizenship" placeholder="Country">
+                        </div>
+                        <div class="info-item">
+                            <label>Height (cm)</label>
+                            <input type="number" class="editable-input" id="height" placeholder="180">
+                        </div>
+                        <div class="info-item">
+                            <label>Weight (kg)</label>
+                            <input type="number" class="editable-input" id="weight" placeholder="75">
+                        </div>
+                        <div class="info-item">
+                            <label>Preferred Foot</label>
+                            <select class="editable-input" id="preferredFoot">
+                                <option value="">Select...</option>
+                                <option value="Right">Right</option>
+                                <option value="Left">Left</option>
+                                <option value="Both">Both</option>
+                            </select>
+                        </div>
+                        <div class="info-item">
+                            <label>Foot Balance (%)</label>
+                            <input type="text" class="editable-input foot-balance-input" id="footBalance" placeholder="Right 80% / Left 20%">
+                        </div>
+                        <div class="info-item full-width">
+                            <label>Current Club</label>
+                            <input type="text" class="editable-input" id="currentClub" placeholder="Club Name">
+                        </div>
+                        <div class="info-item full-width">
+                            <label>League</label>
+                            <input type="text" class="editable-input" id="league" placeholder="League Name">
+                        </div>
+                        <div class="info-item">
+                            <label>Contract Status</label>
+                            <select class="editable-input" id="contractStatus">
+                                <option value="">Select...</option>
+                                <option value="Active">Active</option>
+                                <option value="Free Agent">Free Agent</option>
+                            </select>
+                        </div>
+                        <div class="info-item">
+                            <label>Contract Until</label>
+                            <input type="date" class="editable-input" id="contractEnd">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Season 2023/24 (Previous) -->
+            <div class="flash-stats previous-season">
+                <h2 class="section-title">
+                    <span class="icon">📊</span>
+                    Season 2023/24
+                    <span class="season-badge">Previous</span>
+                </h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">
+                            <input type="number" class="stat-input" id="matchesPlayed2324" placeholder="0">
+                        </div>
+                        <div class="stat-label">Matches</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">
+                            <input type="number" class="stat-input" id="minutesPlayed2324" placeholder="0">
+                        </div>
+                        <div class="stat-label">Minutes</div>
+                    </div>
+                    <div class="stat-card highlight">
+                        <div class="stat-value">
+                            <input type="number" class="stat-input" id="goals2324" placeholder="0">
+                        </div>
+                        <div class="stat-label">Goals</div>
+                    </div>
+                    <div class="stat-card highlight">
+                        <div class="stat-value">
+                            <input type="number" class="stat-input" id="assists2324" placeholder="0">
+                        </div>
+                        <div class="stat-label">Assists</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Season 2024/25 (Current) -->
+            <div class="flash-stats current-season">
+                <h2 class="section-title">
+                    <span class="icon">⚡</span>
+                    Season 2024/25
+                    <span class="season-badge current">Current</span>
+                </h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">
+                            <input type="number" class="stat-input" id="matchesPlayed2425" placeholder="0">
+                        </div>
+                        <div class="stat-label">Matches</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">
+                            <input type="number" class="stat-input" id="minutesPlayed2425" placeholder="0">
+                        </div>
+                        <div class="stat-label">Minutes</div>
+                    </div>
+                    <div class="stat-card highlight">
+                        <div class="stat-value">
+                            <input type="number" class="stat-input" id="goals2425" placeholder="0">
+                        </div>
+                        <div class="stat-label">Goals</div>
+                    </div>
+                    <div class="stat-card highlight">
+                        <div class="stat-value">
+                            <input type="number" class="stat-input" id="assists2425" placeholder="0">
+                        </div>
+                        <div class="stat-label">Assists</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-footer">
+                <div class="footer-pattern"></div>
+            </div>
+        </div>
+
+        <!-- PAGE 2: Performance & Skills -->
+        <div class="page page-2" id="page2">
+            <div class="page-header">
+                <div class="page-number">02</div>
+                <h1 class="page-title">Performance & Skills</h1>
+                <div class="accent-line"></div>
+            </div>
+
+            <div class="analytics-section">
+                <div class="radar-section">
+                    <h2 class="section-title">Skills Radar</h2>
+                    <div class="radar-container">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                    <div class="radar-controls">
+                        <div class="skill-input-group">
+                            <label>Attack</label>
+                            <input type="range" min="0" max="100" value="70" class="skill-slider" data-skill="attack">
+                            <span class="skill-value">70</span>
+                        </div>
+                        <div class="skill-input-group">
+                            <label>Defense</label>
+                            <input type="range" min="0" max="100" value="40" class="skill-slider" data-skill="defense">
+                            <span class="skill-value">40</span>
+                        </div>
+                        <div class="skill-input-group">
+                            <label>Passing</label>
+                            <input type="range" min="0" max="100" value="80" class="skill-slider" data-skill="passing">
+                            <span class="skill-value">80</span>
+                        </div>
+                        <div class="skill-input-group">
+                            <label>Technique</label>
+                            <input type="range" min="0" max="100" value="85" class="skill-slider" data-skill="technique">
+                            <span class="skill-value">85</span>
+                        </div>
+                        <div class="skill-input-group">
+                            <label>Physical</label>
+                            <input type="range" min="0" max="100" value="65" class="skill-slider" data-skill="physical">
+                            <span class="skill-value">65</span>
+                        </div>
+                        <div class="skill-input-group">
+                            <label>Speed</label>
+                            <input type="range" min="0" max="100" value="75" class="skill-slider" data-skill="speed">
+                            <span class="skill-value">75</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detailed-stats">
+                    <div class="stats-block">
+                        <h3 class="block-title">
+                            <span class="block-icon">🎯</span>
+                            Creative
+                        </h3>
+                        <div class="stats-list">
+                            <div class="stat-row">
+                                <span class="stat-name">Key Passes/90</span>
+                                <input type="text" class="stat-value-input" id="keyPasses90" placeholder="0.0">
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-name">Final Third Accuracy (%)</span>
+                                <input type="text" class="stat-value-input" id="finalThirdAccuracy" placeholder="0">
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-name">Big Chances Created</span>
+                                <input type="text" class="stat-value-input" id="bigChancesCreated" placeholder="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats-block">
+                        <h3 class="block-title">
+                            <span class="block-icon">⚽</span>
+                            Attacking
+                        </h3>
+                        <div class="stats-list">
+                            <div class="stat-row">
+                                <span class="stat-name">Shots on Target (%)</span>
+                                <input type="text" class="stat-value-input" id="shotsOnTarget" placeholder="0">
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-name">Dribble Success (%)</span>
+                                <input type="text" class="stat-value-input" id="dribbleSuccess" placeholder="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats-block">
+                        <h3 class="block-title">
+                            <span class="block-icon">🔄</span>
+                            Possession
+                        </h3>
+                        <div class="stats-list">
+                            <div class="stat-row">
+                                <span class="stat-name">Pass Accuracy (%)</span>
+                                <input type="text" class="stat-value-input" id="passAccuracy" placeholder="0">
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-name">Ball Losses/90</span>
+                                <input type="text" class="stat-value-input" id="ballLosses" placeholder="0.0">
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-name">Box Touches</span>
+                                <input type="text" class="stat-value-input" id="boxTouches" placeholder="0">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-footer">
+                <div class="footer-pattern"></div>
+            </div>
+        </div>
+
+        <!-- PAGE 3: Video & History -->
+        <div class="page page-3" id="page3">
+            <div class="page-header">
+                <div class="page-number">03</div>
+                <h1 class="page-title">Video & History</h1>
+                <div class="accent-line"></div>
+            </div>
+
+            <div class="video-section">
+                <h2 class="section-title">
+                    <span class="icon">🎬</span>
+                    Video Materials
+                </h2>
+                <div class="video-and-qr">
+                    <div class="video-left">
+                        <div class="video-preview" id="highlightsPreview">
+                            <div class="video-placeholder">
+                                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <polygon points="5,3 19,12 5,21"/>
+                                </svg>
+                                <span>Highlights</span>
+                            </div>
+                            <video id="highlightsVideo" style="display: none;"></video>
+                            <div class="video-cover" id="videoCover">
+                                <img class="video-cover-img" id="videoCoverImg" alt="Video preview">
+                                <div class="video-cover-play">▶</div>
+                            </div>
+                        </div>
+                        <div class="video-description">
+                            <h3>Best Moments Compilation</h3>
+                            <p>3–5 minutes of highlights</p>
+                            <input type="url" class="video-url-input" id="highlightsUrl" placeholder="https://youtu.be/XXXXXXXXX">
+                            <input type="file" id="highlightsFile" accept="video/*" style="display: none;">
+                            <button class="blue-btn" onclick="document.getElementById('highlightsFile').click()">Upload File</button>
+                        </div>
+                    </div>
+                    <div class="qr-right">
+                        <div id="videoQrContainer"></div>
+                        <div class="qr-motivation">
+                            Watch highlights!<br>
+                            Just scan the QR code!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="career-section">
+                <h2 class="section-title">
+                    <span class="icon">📈</span>
+                    Career History
+                </h2>
+                <div class="career-table-container">
+                    <table class="career-table" id="careerTable">
+                        <thead>
+                            <tr>
+                                <th>Season</th>
+                                <th>Club (League)</th>
+                                <th>Matches</th>
+                                <th>Goals</th>
+                                <th>Assists</th>
+                                <th>Achievements</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="careerTableBody">
+                            <tr class="career-row">
+                                <td><input type="text" class="table-input" placeholder="2023/24"></td>
+                                <td><input type="text" class="table-input" placeholder="Club (League)"></td>
+                                <td><input type="number" class="table-input small" placeholder="0"></td>
+                                <td><input type="number" class="table-input small" placeholder="0"></td>
+                                <td><input type="number" class="table-input small" placeholder="0"></td>
+                                <td><input type="text" class="table-input" placeholder="Achievements"></td>
+                                <td><button class="remove-row-btn" onclick="removeCareerRow(this)">×</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <button class="add-row-btn" onclick="addCareerRow()">
+                        <span>+</span> Add Season
+                    </button>
+                </div>
+            </div>
+
+            <div class="page-footer">
+                <div class="footer-pattern"></div>
+            </div>
+        </div>
+
+        <!-- PAGE 4: Attributes & Contacts -->
+        <div class="page page-4" id="page4">
+            <div class="page-header">
+                <div class="page-number">04</div>
+                <h1 class="page-title">Attributes & Contacts</h1>
+                <div class="accent-line"></div>
+            </div>
+
+            <div class="attributes-grid">
+                <div class="attribute-block fitness-block">
+                    <h3 class="block-title">
+                        <span class="block-icon">💪</span>
+                        Physical Data
+                    </h3>
+                    <div class="fitness-stats">
+                        <div class="fitness-item">
+                            <div class="fitness-icon">🏃</div>
+                            <div class="fitness-info">
+                                <label>Top Speed</label>
+                                <div class="fitness-value-container">
+                                    <input type="text" class="fitness-input" id="topSpeed" placeholder="0.0">
+                                    <span class="unit">km/h</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fitness-item">
+                            <div class="fitness-icon">📏</div>
+                            <div class="fitness-info">
+                                <label>Distance per Match</label>
+                                <div class="fitness-value-container">
+                                    <input type="text" class="fitness-input" id="totalDistance" placeholder="0.0">
+                                    <span class="unit">km</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fitness-item">
+                            <div class="fitness-icon">⬆️</div>
+                            <div class="fitness-info">
+                                <label>Jump Height</label>
+                                <div class="fitness-value-container">
+                                    <input type="text" class="fitness-input" id="jumpHeight" placeholder="0">
+                                    <span class="unit">cm</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fitness-item">
+                            <div class="fitness-icon">⏱️</div>
+                            <div class="fitness-info">
+                                <label>30m Sprint</label>
+                                <div class="fitness-value-container">
+                                    <input type="text" class="fitness-input" id="sprint30m" placeholder="0.00">
+                                    <span class="unit">sec</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fitness-item">
+                            <div class="fitness-icon">🏃‍♂️</div>
+                            <div class="fitness-info">
+                                <label>Illinois Test</label>
+                                <div class="fitness-value-container">
+                                    <input type="text" class="fitness-input" id="illinoisTest" placeholder="0.00">
+                                    <span class="unit">sec</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fitness-item">
+                            <div class="fitness-icon">↔️</div>
+                            <div class="fitness-info">
+                                <label>Long Jump</label>
+                                <div class="fitness-value-container">
+                                    <input type="text" class="fitness-input" id="longJump" placeholder="0">
+                                    <span class="unit">cm</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fitness-item">
+                            <div class="fitness-icon">💪</div>
+                            <div class="fitness-info">
+                                <label>Push-ups</label>
+                                <div class="fitness-value-container">
+                                    <input type="text" class="fitness-input" id="pushUps" placeholder="0">
+                                    <span class="unit">reps</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fitness-item">
+                            <div class="fitness-icon">🏋️</div>
+                            <div class="fitness-info">
+                                <label>Pull-ups</label>
+                                <div class="fitness-value-container">
+                                    <input type="text" class="fitness-input" id="pullUps" placeholder="0">
+                                    <span class="unit">reps</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="attribute-block health-block">
+                    <h3 class="block-title">
+                        <span class="block-icon">🏥</span>
+                        Injuries & Health
+                    </h3>
+                    <div class="health-info">
+                        <div class="health-item">
+                            <label>Serious Injuries/Operations</label>
+                            <textarea class="health-textarea" id="injuryHistory" placeholder="Description or 'No serious injuries'"></textarea>
+                        </div>
+                        <div class="health-status">
+                            <label>Current Status</label>
+                            <select class="health-select" id="healthStatus">
+                                <option value="">Select...</option>
+                                <option value="ready">Ready to Play</option>
+                                <option value="minor_injury">Minor Injury</option>
+                                <option value="recovering">Recovering</option>
+                                <option value="injured">Injured</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="attribute-block languages-block">
+                    <h3 class="block-title">
+                        <span class="block-icon">🗣️</span>
+                        Languages
+                    </h3>
+                    <div class="languages-list" id="languagesList">
+                        <div class="language-item">
+                            <input type="text" class="language-name" placeholder="Language">
+                            <select class="language-level">
+                                <option value="">Level</option>
+                                <option value="native">Native</option>
+                                <option value="c2">C2 - Proficient</option>
+                                <option value="c1">C1 - Advanced</option>
+                                <option value="b2">B2 - Upper Intermediate</option>
+                                <option value="b1">B1 - Intermediate</option>
+                                <option value="a2">A2 - Elementary</option>
+                                <option value="a1">A1 - Beginner</option>
+                            </select>
+                            <button class="remove-language-btn" onclick="removeLanguage(this)">×</button>
+                        </div>
+                    </div>
+                    <button class="add-language-btn" onclick="addLanguage()">
+                        <span>+</span> Add Language
+                    </button>
+                </div>
+
+                <div class="attribute-block leadership-block">
+                    <h3 class="block-title">
+                        <span class="block-icon">👑</span>
+                        Leadership & Mentality
+                    </h3>
+                    <div class="leadership-container">
+                        <textarea class="leadership-textarea" id="leadership" placeholder="Youth Captain / Vice-Captain"></textarea>
+                    </div>
+                </div>
+
+                <div class="attribute-block contacts-block">
+                    <h3 class="block-title">
+                        <span class="block-icon">📞</span>
+                        Contact Information
+                    </h3>
+                    <div class="contacts-info">
+                        <div class="contact-item">
+                            <label>Player Phone</label>
+                            <input type="tel" class="contact-input" id="playerPhone" placeholder="+1 (555) 123-4567">
+                        </div>
+                        <div class="contact-item">
+                            <label>Agent Phone</label>
+                            <input type="tel" class="contact-input" id="agentPhone" placeholder="+1 (555) 987-6543">
+                        </div>
+                        <div class="contact-item">
+                            <label>Email</label>
+                            <input type="email" class="contact-input" id="playerEmail" placeholder="player@email.com">
+                        </div>
+                        <div class="contact-item">
+                            <label>Social Media</label>
+                            <input type="url" class="contact-input" id="socialMedia" placeholder="@username or profile URL">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-footer">
+                <div class="footer-pattern"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app-en.js"></script>
+</body>
+</html>

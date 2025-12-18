@@ -1,0 +1,3270 @@
+/* ===== CSS Variables ===== */
+:root {
+    /* Primary Colors - Elegant Light Theme */
+    --color-bg: #F8F9FC;
+    --color-bg-alt: #FFFFFF;
+    --color-bg-card: #FFFFFF;
+    
+    /* Accent Colors - Sophisticated Blue-Green */
+    --color-primary: #1E3A5F;
+    --color-primary-light: #2D5A87;
+    --color-accent: #4A90E2; /* основной голубой */
+    --color-accent-light: #6CABDD; /* светлее */
+    --color-accent-glow: rgba(74, 144, 226, .15);
+    
+    /* Gold Accent */
+    --color-gold: #D4AF37;
+    --color-gold-light: #F4D03F;
+    
+    /* Text Colors */
+    --color-text: #1A202C;
+    --color-text-secondary: #4A5568;
+    --color-text-muted: #718096;
+    
+    /* Border & Shadow */
+    --color-border: #E2E8F0;
+    --color-border-light: #EDF2F7;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.12);
+    --shadow-glow: 0 0 30px rgba(0, 168, 150, 0.2);
+    
+    /* Photo Frame */
+    --frame-border: linear-gradient(135deg, #4FC3F7 0%, #FFFFFF 50%, #1976D2 100%);
+    
+    /* Spacing */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+    
+    /* Border Radius */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+    
+    /* Fonts */
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ===== Base Reset ===== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding-bottom: 100px;
+    background-image: 
+        radial-gradient(ellipse at 20% 0%, rgba(0, 168, 150, 0.05) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 100%, rgba(30, 58, 95, 0.05) 0%, transparent 50%);
+}
+
+/* ===== Controls Panel ===== */
+.controls-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    display: flex;
+    gap: var(--space-md);
+    padding: var(--space-md) var(--space-xl);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-lg);
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-primary) 100%);
+    color: white;
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg), var(--shadow-glow);
+}
+
+.btn-secondary {
+    background: var(--color-bg-alt);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+    background: var(--color-bg);
+    border-color: var(--color-accent);
+}
+
+/* ===== Portfolio Container ===== */
+#portfolio-container {
+    max-width: 100%;
+    margin: 80px auto 0;
+    padding: var(--space-xl);
+    box-sizing: border-box;
+    width: 100%;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ===== Page Styles ===== */
+.page {
+    background: var(--color-bg-card);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    padding: var(--space-2xl);
+    margin: 0 auto var(--space-2xl) auto;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    page-break-inside: avoid;
+    box-sizing: border-box;
+    /* A4 размеры: 210mm x 297mm */
+    width: 210mm;
+    min-width: 210mm;
+    max-width: 210mm;
+    height: 297mm;
+    min-height: 297mm;
+    max-height: 297mm;
+}
+
+.page:first-child {
+    page-break-before: auto;
+}
+
+@media print {
+    .page {
+        page-break-after: always;
+        page-break-inside: avoid;
+        break-after: page;
+        break-inside: avoid;
+        margin-bottom: 0;
+        width: 210mm;
+        height: 297mm;
+        box-shadow: none;
+        border-radius: 0;
+    }
+    
+    .page:first-child {
+        page-break-before: auto;
+    }
+}
+
+.page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: var(--frame-border);
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-2xl);
+    padding-bottom: var(--space-lg);
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+/* Уменьшаем отступы на первой странице */
+.page-1 {
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-lg);
+}
+
+.page-1 .page-header {
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+    margin-top: 0; /* Убрали отрицательный margin */
+}
+
+.page-number {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    opacity: 0.6; /* было 0.3 */
+    line-height: 1;
+}
+
+.page-title {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    letter-spacing: -0.5px;
+}
+
+.accent-line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-accent) 0%, transparent 100%);
+}
+
+/* ===== Profile Section (Page 1) ===== */
+.profile-section {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: var(--space-xl);
+    margin-bottom: var(--space-2xl);
+    max-width: 100%;
+    overflow: hidden;
+}
+
+/* Уменьшаем отступы профиля на первой странице */
+.page-1 .profile-section {
+    margin-bottom: var(--space-md);
+    gap: var(--space-lg);
+}
+
+/* Photo Container */
+.photo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.photo-frame {
+    width: 260px;
+    height: 340px;
+    background: linear-gradient(135deg, #4FC3F7 0%, #FFFFFF 50%, #1976D2 100%);
+    padding: 5px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg), 0 0 40px rgba(79, 195, 247, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.photo-frame::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    background: var(--color-bg-alt);
+    border-radius: calc(var(--radius-lg) - 3px);
+    z-index: 0;
+}
+
+.photo-frame:hover {
+    transform: scale(1.02);
+    box-shadow: var(--shadow-lg), 0 0 60px rgba(79, 195, 247, 0.4);
+}
+
+.photo-placeholder {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f8f9fc 0%, #edf2f7 100%);
+    border-radius: calc(var(--radius-lg) - 3px);
+    color: var(--color-text-muted);
+    gap: var(--space-md);
+}
+
+.photo-placeholder svg {
+    opacity: 0.4;
+}
+
+.photo-placeholder span {
+    font-size: 0.875rem;
+    text-align: center;
+    padding: 0 var(--space-md);
+}
+
+.player-photo {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: calc(var(--radius-lg) - 3px);
+}
+
+.photo-btn {
+    margin-top: var(--space-md);
+    padding: var(--space-sm) var(--space-lg);
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.photo-btn:hover {
+    background: var(--color-accent-glow);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+/* Player Info */
+.player-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.name-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.name-input {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: var(--space-xs) 0;
+    background: transparent;
+    transition: border-color 0.3s ease;
+}
+
+.name-input:focus {
+    outline: none;
+    border-bottom-color: var(--color-accent);
+}
+
+.name-input::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.5;
+}
+
+.position-input {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    width: 100%;
+    white-space: normal;
+    word-wrap: break-word;
+    line-height: 1.4;
+}
+
+.position-input option {
+    font-size: 0.85rem;
+    padding: var(--space-xs);
+    white-space: normal;
+}
+
+/* ============================================
+   FIX: Правильная высота ФИО и Амплуа
+============================================ */
+.name-input,
+.position-input {
+    min-height: 48px !important;       /* ↑ увеличили высоту */
+    line-height: 1.35 !important;      /* ↑ убрали срезание букв */
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+}
+
+/* Поле амплуа — HTML-версия */
+.player-position-input {
+    height: auto !important;
+    min-height: 48px !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+    line-height: 1.35 !important;
+    display: block !important;
+    white-space: normal !important;
+    overflow: visible !important;
+}
+
+/* Placeholder для contenteditable */
+[position-input][contenteditable]:empty:before,
+.player-position-input[contenteditable]:empty:before {
+    content: attr(data-placeholder);
+    color: #9aa4b2;
+}
+
+/* PDF режим — однострочное амплуа */
+.pdf-mode .player-position-input {
+    overflow: hidden !important;
+    height: 34px !important;
+    white-space: nowrap !important;
+    line-height: 1.2 !important;
+}
+
+.secondary-position {
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    width: 100%;
+    white-space: normal;
+    word-wrap: break-word;
+    line-height: 1.4;
+}
+
+.secondary-position option {
+    font-size: 0.8rem;
+    padding: var(--space-xs);
+    white-space: normal;
+}
+
+/* Info Grid */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.info-grid .info-item {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.info-grid .editable-input {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    align-items: stretch;
+}
+
+.info-item.full-width {
+    grid-column: 1 / -1;
+}
+
+.info-item label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    line-height: 1.3;
+    word-wrap: break-word;
+    hyphens: auto;
+    min-height: 2.6em;
+    display: flex;
+    align-items: flex-start;
+}
+
+.editable-input {
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: var(--color-text);
+    background: var(--color-bg);
+    transition: all 0.3s ease;
+}
+
+.editable-input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent-glow);
+}
+
+.editable-input::placeholder {
+    color: var(--color-text-muted);
+}
+
+/* ===== Flash Stats ===== */
+.flash-stats {
+    background: linear-gradient(135deg, var(--color-primary) 0%, #2D5A87 100%);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    color: white;
+    margin-bottom: var(--space-lg);
+}
+
+/* Уменьшаем размер блоков сезонов на первой странице */
+.page-1 .flash-stats {
+    padding: var(--space-xs) var(--space-sm);
+    margin-bottom: var(--space-xs);
+}
+
+/* Season blocks — City palette */
+.flash-stats.previous-season {
+    /* прохладный тёмный navy-градиент */
+    background: linear-gradient(135deg, #2F3A56 0%, #0F1F3A 100%) !important;
+    box-shadow: 0 10px 40px rgba(15, 31, 58, .25) !important;
+}
+
+.flash-stats.current-season {
+    /* фирменный голубой → тёмно-синий */
+    background: linear-gradient(135deg, #6CABDD 0%, #003E8C 100%) !important;
+    box-shadow: 0 10px 40px rgba(0, 62, 140, .25) !important;
+}
+
+/* Светлые плашки «текущий / предыдущий» — читаемость на новых фонах */
+.flash-stats .season-badge {
+    background: rgba(255, 255, 255, .22) !important;
+    color: #FFFFFF !important;
+    border-radius: 10px !important;
+}
+
+.flash-stats .season-badge.current {
+    background: rgba(255, 255, 255, .28) !important;
+    color: #FFFFFF !important;
+}
+
+/* Подсветка «ключевых» карточек внутри сезона — без бирюзы */
+.stat-card.highlight {
+    background: rgba(108, 171, 221, .25) !important; /* soft sky-blue */
+}
+
+.flash-stats .section-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: white;
+    margin-bottom: var(--space-lg);
+}
+
+/* Уменьшаем заголовок сезона на первой странице */
+.page-1 .flash-stats .section-title {
+    font-size: 0.8rem;
+    margin-bottom: var(--space-xs);
+    gap: var(--space-xs);
+}
+
+.flash-stats .icon {
+    font-size: 1.5rem;
+}
+
+/* Уменьшаем размер иконки на первой странице */
+.page-1 .flash-stats .icon {
+    font-size: 1rem;
+}
+
+.season-badge {
+    margin-left: auto;
+    padding: var(--space-xs) var(--space-md);
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-md);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: var(--font-body);
+}
+
+/* Уменьшаем размер бейджа сезона на первой странице */
+.page-1 .season-badge {
+    font-size: 0.5rem;
+    padding: 1px var(--space-xs);
+    letter-spacing: 0.5px;
+}
+
+.season-badge.current {
+    background: var(--color-gold);
+    color: var(--color-primary);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-md);
+}
+
+/* Уменьшаем gap в таблице сезонов на первой странице */
+.page-1 .stats-grid {
+    gap: var(--space-xs);
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+/* Уменьшаем padding карточек статистики на первой странице */
+.page-1 .stat-card {
+    padding: var(--space-xs) var(--space-sm);
+}
+
+.stat-card:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+.stat-card.highlight {
+    background: rgba(0, 168, 150, 0.3);
+}
+
+.stat-card.featured {
+    background: linear-gradient(135deg, var(--color-gold) 0%, #DAA520 100%);
+    box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+}
+
+.stat-value {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: var(--space-xs);
+}
+
+/* Уменьшаем размер значений на первой странице */
+.page-1 .stat-value {
+    font-size: 1rem;
+    margin-bottom: 1px;
+}
+
+.stat-input {
+    background: transparent;
+    border: none;
+    color: white;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    text-align: center;
+    width: 100%;
+    padding: 0;
+}
+
+/* Уменьшаем размер инпутов на первой странице */
+.page-1 .stat-input {
+    font-size: 1rem;
+}
+
+.stat-input:focus {
+    outline: none;
+}
+
+.stat-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.8;
+}
+
+/* Уменьшаем размер меток на первой странице */
+.page-1 .stat-label {
+    font-size: 0.55rem;
+    line-height: 1.2;
+}
+
+.stat-label-input {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.8;
+    text-align: center;
+    width: 100%;
+}
+
+.stat-label-input:focus {
+    outline: none;
+    opacity: 1;
+}
+
+/* ===== Section Title ===== */
+.section-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: var(--space-lg);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.section-title .icon {
+    font-size: 1.25rem;
+}
+
+/* ===== Page 2: Analytics ===== */
+.analytics-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2xl);
+    margin-bottom: var(--space-2xl);
+}
+
+.radar-section {
+    display: flex;
+    flex-direction: column;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.radar-container {
+    background: var(--color-bg);
+    border-radius: var(--radius-lg);
+    padding: var(--space-md);
+    margin-bottom: var(--space-lg);
+    max-height: 300px;
+    position: relative;
+}
+
+.radar-container canvas {
+    max-height: 280px !important;
+    max-width: 100% !important;
+    height: auto !important;
+    width: 100% !important;
+}
+
+#radarChart {
+    max-height: 280px;
+    max-width: 100%;
+}
+
+.radar-controls {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    margin-top: var(--space-sm);
+}
+
+.skill-input-group {
+    display: grid;
+    grid-template-columns: 70px 1fr 35px;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.skill-input-group label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+
+.skill-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    background: var(--color-border);
+    border-radius: 3px;
+    outline: none;
+}
+
+.skill-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    background: var(--color-accent);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 168, 150, 0.3);
+    transition: transform 0.2s ease;
+}
+
+.skill-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+}
+
+.skill-value {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    text-align: right;
+}
+
+/* Detailed Stats */
+.detailed-stats {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.stats-block {
+    background: var(--color-bg);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+}
+
+.block-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: var(--space-md);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.block-icon {
+    font-size: 1rem;
+}
+
+.stats-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-sm) 0;
+    border-bottom: 1px dashed var(--color-border-light);
+}
+
+.stat-row:last-child {
+    border-bottom: none;
+}
+
+.stat-name {
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+}
+
+.stat-value-input {
+    width: 70px;
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    text-align: right;
+    background: white;
+}
+
+.stat-value-input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+}
+
+/* ===== Heatmap ===== */
+.heatmap-section {
+    margin-top: var(--space-lg);
+}
+
+.heatmap-container {
+    background: var(--color-bg);
+    border-radius: var(--radius-lg);
+    padding: var(--space-md);
+    display: flex;
+    gap: var(--space-lg);
+    align-items: flex-start;
+}
+
+.pitch {
+    position: relative;
+    width: 400px;
+    min-width: 400px;
+    padding-top: 260px;
+    background: linear-gradient(135deg, #2E7D32 0%, #388E3C 50%, #43A047 100%);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.pitch-markings {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.center-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20%;
+    height: 30%;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+}
+
+.center-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.penalty-area {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16%;
+    height: 55%;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.penalty-area.left {
+    left: 0;
+    border-left: none;
+}
+
+.penalty-area.right {
+    right: 0;
+    border-right: none;
+}
+
+.goal-area {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6%;
+    height: 25%;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.goal-area.left {
+    left: 0;
+    border-left: none;
+}
+
+.goal-area.right {
+    right: 0;
+    border-right: none;
+}
+
+.heatmap-zones {
+    position: absolute;
+    inset: 5%;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 3px;
+}
+
+.zone {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.zone:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.zone[data-intensity="1"] { background: rgba(255, 235, 59, 0.4); }
+.zone[data-intensity="2"] { background: rgba(255, 193, 7, 0.5); }
+.zone[data-intensity="3"] { background: rgba(255, 152, 0, 0.6); }
+.zone[data-intensity="4"] { background: rgba(255, 87, 34, 0.7); }
+.zone[data-intensity="5"] { background: rgba(244, 67, 54, 0.8); }
+
+.heatmap-controls {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding-left: var(--space-md);
+}
+
+.heatmap-hint {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-md);
+    text-align: left;
+}
+
+.intensity-legend {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+}
+
+/* ===== Strengths & Weaknesses ===== */
+.strengths-weaknesses-section {
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--color-border-light);
+}
+
+.strengths-weaknesses-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+    align-items: start;
+}
+
+.strengths-block,
+.weaknesses-block {
+    background: var(--color-bg);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    border: 1px solid var(--color-border);
+}
+
+.strengths-block {
+    border-left: 4px solid #48BB78;
+}
+
+.weaknesses-block {
+    border-left: 4px solid #F56565;
+}
+
+.sw-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: var(--space-lg);
+    padding-bottom: var(--space-md);
+    border-bottom: 2px solid var(--color-border-light);
+}
+
+.sw-icon {
+    font-size: 1.75rem;
+}
+
+.sw-category {
+    margin-bottom: var(--space-lg);
+}
+
+.sw-category:last-child {
+    margin-bottom: 0;
+}
+
+.sw-category-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-sm);
+    line-height: 1.4;
+}
+
+.sw-textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    font-family: inherit;
+    line-height: 1.6;
+    resize: none;
+    overflow: hidden;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background: var(--color-bg-card);
+}
+
+.sw-textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(0, 168, 150, 0.1);
+}
+
+.strengths-block .sw-textarea:focus {
+    border-color: #48BB78;
+    box-shadow: 0 0 0 3px rgba(72, 187, 120, 0.1);
+}
+
+.weaknesses-block .sw-textarea:focus {
+    border-color: #F56565;
+    box-shadow: 0 0 0 3px rgba(245, 101, 101, 0.1);
+}
+
+@media (max-width: 768px) {
+    .strengths-weaknesses-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.legend-gradient {
+    width: 150px;
+    height: 12px;
+    background: linear-gradient(90deg, 
+        rgba(255, 235, 59, 0.8) 0%,
+        rgba(255, 152, 0, 0.8) 50%,
+        rgba(244, 67, 54, 0.8) 100%
+    );
+    border-radius: 5px;
+}
+
+/* ===== Page 3: Video & History ===== */
+.video-section {
+    margin-bottom: var(--space-lg);
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.video-card {
+    background: var(--color-bg);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.video-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-4px);
+}
+
+.video-preview {
+    aspect-ratio: 16/9;
+    background: linear-gradient(135deg, var(--color-primary) 0%, #2D5A87 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    min-height: 250px;
+    max-height: 280px;
+}
+
+.video-preview video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #000;
+    z-index: 1;
+}
+
+.video-preview video:fullscreen {
+    object-fit: contain;
+}
+
+.video-preview.has-video .video-placeholder {
+    display: none;
+}
+
+.video-preview .video-thumbnail {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.video-preview .pdf-video-link {
+    z-index: 2;
+}
+
+.video-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+    color: white;
+}
+
+.video-placeholder svg {
+    opacity: 0.8;
+    transition: transform 0.3s ease;
+    width: 80px;
+    height: 80px;
+}
+
+.video-preview:hover .video-placeholder svg {
+    transform: scale(1.1);
+}
+
+.video-placeholder span {
+    font-size: 1rem;
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+.video-info {
+    padding: var(--space-md);
+}
+
+.video-info h4 {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: var(--space-xs);
+}
+
+.video-desc {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-sm);
+}
+
+.video-title-input {
+    width: 100%;
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    margin-bottom: var(--space-sm);
+}
+
+.video-controls {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.video-url-input {
+    width: 100%;
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+}
+
+.video-url-input:focus,
+.video-title-input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+}
+
+.upload-btn {
+    padding: var(--space-xs) var(--space-sm);
+    background: var(--color-accent-glow);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-sm);
+    font-size: 0.7rem;
+    color: var(--color-accent);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.upload-btn:hover {
+    background: var(--color-accent);
+    color: white;
+}
+
+/* Career Table */
+.career-section {
+    background: var(--color-bg);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+}
+
+.career-table-container {
+    overflow-x: auto;
+}
+
+.career-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.career-table th {
+    text-align: left;
+    padding: var(--space-md);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid var(--color-border);
+}
+
+.career-table td {
+    padding: var(--space-sm);
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.table-input {
+    width: 100%;
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    background: transparent;
+    transition: all 0.2s ease;
+}
+
+.table-input:hover {
+    background: white;
+    border-color: var(--color-border);
+}
+
+.table-input:focus {
+    outline: none;
+    background: white;
+    border-color: var(--color-accent);
+}
+
+.table-input.small {
+    width: 60px;
+    text-align: center;
+}
+
+.remove-row-btn {
+    width: 24px;
+    height: 24px;
+    border: none;
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    font-size: 1.25rem;
+    opacity: 0.5;
+    transition: all 0.2s ease;
+}
+
+.remove-row-btn:hover {
+    opacity: 1;
+    color: #e53e3e;
+}
+
+.add-row-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    width: 100%;
+    padding: var(--space-md);
+    margin-top: var(--space-md);
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-md);
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.add-row-btn:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background: var(--color-accent-glow);
+}
+
+.add-row-btn span {
+    font-size: 1.25rem;
+    font-weight: 300;
+}
+
+/* ===== Page 4: Attributes & Contacts ===== */
+.attributes-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+}
+
+.attribute-block {
+    background: var(--color-bg);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+}
+
+.attribute-block .block-title {
+    font-size: 1rem;
+    margin-bottom: var(--space-lg);
+}
+
+/* Fitness Block */
+.fitness-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+}
+
+.fitness-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    background: white;
+    border-radius: var(--radius-md);
+    min-height: 60px;
+}
+
+.fitness-icon {
+    font-size: 1.5rem;
+    width: 40px;
+    text-align: center;
+}
+
+.fitness-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.fitness-info label {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: var(--space-xs);
+    line-height: 1.3;
+    word-wrap: break-word;
+    hyphens: auto;
+    min-height: 2.6em;
+}
+
+.fitness-value-container {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.fitness-input {
+    width: 70px;
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.fitness-input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+}
+
+.unit {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+}
+
+/* Health Block */
+.health-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.health-item label {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-xs);
+    line-height: 1.3;
+    word-wrap: break-word;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    min-height: 2.6em;
+}
+
+.health-textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    resize: vertical;
+}
+
+.health-textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+}
+
+.health-status label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-sm);
+}
+
+.status-options {
+    display: flex;
+    gap: var(--space-md);
+}
+
+.status-option {
+    cursor: pointer;
+}
+
+.status-option input {
+    display: none;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    font-size: 0.75rem;
+    font-weight: 600;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.status-badge.ready {
+    background: rgba(72, 187, 120, 0.1);
+    color: #38A169;
+    border-color: rgba(72, 187, 120, 0.3);
+}
+
+.status-badge.recovery {
+    background: rgba(237, 137, 54, 0.1);
+    color: #DD6B20;
+    border-color: rgba(237, 137, 54, 0.3);
+}
+
+.status-option input:checked + .status-badge {
+    box-shadow: 0 0 0 2px var(--color-accent);
+}
+
+/* Languages */
+.languages-container h4,
+.leadership-container h4 {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: var(--space-md);
+}
+
+.languages-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+}
+
+.language-item {
+    display: grid;
+    grid-template-columns: 1fr 100px 30px;
+    gap: var(--space-sm);
+    align-items: center;
+}
+
+.lang-name,
+.lang-level {
+    padding: var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+}
+
+.lang-name:focus,
+.lang-level:focus {
+    outline: none;
+    border-color: var(--color-accent);
+}
+
+.remove-lang-btn {
+    width: 24px;
+    height: 24px;
+    border: none;
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    font-size: 1.25rem;
+    opacity: 0.5;
+    transition: all 0.2s ease;
+}
+
+.remove-lang-btn:hover {
+    opacity: 1;
+    color: #e53e3e;
+}
+
+.add-lang-btn {
+    padding: var(--space-sm) var(--space-md);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.add-lang-btn:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.leadership-container {
+    margin-top: var(--space-lg);
+}
+
+.leadership-input {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: var(--space-md) var(--space-lg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    font-family: inherit;
+    resize: vertical;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;       /* предотвращаем горизонтальную прокрутку */
+    min-height: 120px;
+    line-height: 1.6;
+    /* Принудительный перенос текста - только один раз */
+    white-space: pre-wrap !important;    /* сохраняем переносы и переносим по краю */
+    word-wrap: break-word !important;    /* перенос по словам, если строка длинная */
+    word-break: break-word !important;    /* принудительный перенос длинных слов */
+    overflow-wrap: break-word !important; /* дополнительный перенос для совместимости */
+    transition: border-color 0.3s ease, height 0.2s ease;
+    box-sizing: border-box !important;
+    display: block !important;
+    /* Убираем все ограничения ширины */
+    flex-shrink: 1 !important;
+    flex-grow: 1 !important;
+}
+
+.leadership-input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+}
+
+/* Contacts Block */
+.contacts-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.contact-section h4 {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.contact-item {
+    margin-bottom: var(--space-md);
+}
+
+.contact-item label {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: var(--space-xs);
+    line-height: 1.3;
+    word-wrap: break-word;
+    min-height: 2.6em;
+}
+
+.contact-input {
+    width: 100%;
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+}
+
+.contact-input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+}
+
+/* Page Footer */
+.page-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    overflow: hidden;
+}
+
+.footer-pattern {
+    position: absolute;
+    inset: 0;
+    background: 
+        linear-gradient(135deg, transparent 50%, var(--color-accent-glow) 50%),
+        linear-gradient(-135deg, transparent 50%, rgba(30, 58, 95, 0.05) 50%);
+    background-size: 30px 30px;
+    opacity: 0.8; /* было 0.5 */
+}
+
+.final-footer {
+    height: auto;
+    position: relative;
+    padding: var(--space-xl);
+    background: var(--color-bg);
+    border-radius: var(--radius-lg);
+    margin-top: var(--space-xl);
+}
+
+.qr-codes {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-2xl);
+    margin-bottom: var(--space-lg);
+}
+
+.qr-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.qr-placeholder {
+    width: 80px;
+    height: 80px;
+    background: var(--color-border-light);
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+.qr-item span {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+}
+
+/* ===== Print & PDF Styles ===== */
+@media print {
+    .controls-panel {
+        display: none !important;
+    }
+    
+    body {
+        background: white;
+        padding: 0;
+    }
+    
+    #portfolio-container {
+        margin: 0;
+        padding: 0;
+        max-width: none;
+    }
+    
+    .page {
+        box-shadow: none;
+        border-radius: 0;
+        margin: 0;
+        page-break-after: always;
+        min-height: auto;
+    }
+    
+    .page:last-child {
+        page-break-after: avoid;
+    }
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 900px) {
+    .profile-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .photo-container {
+        order: -1;
+    }
+    
+    .analytics-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .attributes-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .controls-panel {
+        flex-wrap: wrap;
+        padding: var(--space-sm);
+    }
+    
+    .btn {
+        flex: 1;
+        min-width: 100px;
+        justify-content: center;
+    }
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page {
+    animation: fadeIn 0.6s ease forwards;
+}
+
+.page-1 { animation-delay: 0.1s; }
+.page-2 { animation-delay: 0.2s; }
+.page-3 { animation-delay: 0.3s; }
+.page-4 { animation-delay: 0.4s; }
+
+/* Стили для страницы 4.2 - убираем бледность */
+.page-4-2 {
+    opacity: 1 !important;
+}
+
+.page-4-2 .page-number {
+    opacity: 0.6 !important; /* такая же контрастность как на 4.1 */
+}
+
+.page-4-2 .attribute-block {
+    opacity: 1 !important;
+    color: var(--color-text) !important;
+}
+
+.page-4-2 .attribute-block .block-title {
+    color: var(--color-primary) !important;
+    opacity: 1 !important;
+}
+
+.page-4-2 .footer-pattern {
+    opacity: 0.8 !important; /* такая же контрастность как на 4.1 */
+}
+
+/* Убеждаемся, что все текстовые элементы на 4.2 имеют полную контрастность */
+.page-4-2 .fitness-item,
+.page-4-2 .health-item,
+.page-4-2 .contacts-item,
+.page-4-2 .skills-item,
+.page-4-2 label,
+.page-4-2 input,
+.page-4-2 textarea,
+.page-4-2 select {
+    opacity: 1 !important;
+    color: var(--color-text) !important;
+}
+
+.page-4-2 .fitness-info label,
+.page-4-2 .health-item label {
+    color: var(--color-text-muted) !important;
+    opacity: 1 !important;
+}
+
+.page-4-2 .fitness-input,
+.page-4-2 .health-textarea,
+.page-4-2 .leadership-input {
+    color: var(--color-primary) !important;
+    opacity: 1 !important;
+    white-space: pre-wrap !important;
+    word-wrap: break-word !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    overflow-x: hidden !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Убеждаемся, что перенос работает и в PDF режиме */
+.pdf-mode .leadership-input {
+    white-space: pre-wrap !important;
+    word-wrap: break-word !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    overflow-x: hidden !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Исправляем расположение контактов на странице 4.2 - поднимаем их выше */
+.page-4-2 .attributes-grid {
+    padding-top: var(--space-xl) !important;
+    margin-top: 0 !important;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: var(--space-xl) !important;
+}
+
+.page-4-2 .contacts-block {
+    margin-top: 0 !important;
+    padding-top: var(--space-lg) !important;
+    margin-bottom: var(--space-lg) !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    top: auto !important;
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+.page-4-2 .contacts-grid {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    display: grid !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.page-4-2 .contact-section {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.page-4-2 .contact-item {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    margin-bottom: var(--space-md) !important;
+}
+
+/* Убеждаемся, что textarea в leadership имеет правильную ширину */
+.leadership-container {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+}
+
+.leadership-input,
+.page-4-2 .leadership-input,
+.pdf-mode .leadership-input,
+#leadership,
+.page-4-2 #leadership,
+.pdf-mode #leadership {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    display: block !important;
+    min-width: 0 !important;
+    /* Принудительно применяем перенос текста */
+    white-space: pre-wrap !important;
+    word-wrap: break-word !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    overflow-x: hidden !important;
+    /* Убираем возможность горизонтального скролла */
+    overflow-y: auto !important;
+    /* Убираем ограничения высоты */
+    height: auto !important;
+    min-height: 120px !important;
+    max-height: none !important;
+    /* Убираем line-height ограничения */
+    line-height: 1.6 !important;
+}
+
+/* ===== Print Clean Mode ===== */
+.print-clean .controls-panel {
+    display: none !important;
+}
+
+.print-clean body {
+    background: white !important;
+}
+
+.print-clean .page {
+    box-shadow: none !important;
+    margin: 0 auto !important;
+}
+
+/* ================================
+   РЕЖИМ PDF — УПРОЩЁННЫЙ ЭКСПОРТ
+================================ */
+.pdf-mode * {
+    box-shadow: none !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    text-shadow: none !important;
+    mix-blend-mode: normal !important;
+}
+
+/* отключаем псевдоэлементы */
+.pdf-mode .page::before,
+.pdf-mode .page::after,
+.pdf-mode *::before,
+.pdf-mode *::after {
+    display: none !important;
+}
+
+/* отключаем overflow-clip */
+.pdf-mode .photo-frame,
+.pdf-mode .page,
+.pdf-mode .profile-section,
+.pdf-mode .player-info {
+    overflow: visible !important;
+}
+
+/* показываем фото без ограничений */
+.pdf-mode .player-photo {
+    position: relative !important;
+    clip-path: none !important;
+    border-radius: 0 !important;
+}
+
+/* скрываем панель кнопок */
+.pdf-mode .controls-panel {
+    display: none !important;
+}
+
+/* ===== PDF-MODE FIXES ===== */
+
+/* Убрать всё управление */
+.pdf-mode .remove-row-btn,
+.pdf-mode .remove-lang-btn,
+.pdf-mode .video-upload-btn,
+.pdf-mode .video-thumbnail-change {
+    display: none !important;
+}
+
+/* Убрать поле загрузки и URL видео */
+.pdf-mode #highlightsFile,
+.pdf-mode #highlightsUrl {
+    display: none !important;
+}
+
+/* Оставить только видео или картинку-превью */
+.pdf-mode #highlightsVideo {
+    display: block !important;
+}
+
+/* Исправление текста в таблицах */
+.pdf-mode .table-input {
+    white-space: normal !important;
+    overflow: visible !important;
+    height: auto !important;
+    line-height: 1.3 !important;
+}
+
+/* Ячейки таблицы с авто-высотой */
+.pdf-mode .career-row td {
+    height: auto !important;
+}
+
+/* Убираем декоративный футер */
+.pdf-mode .footer-pattern {
+    display: none !important;
+}
+
+/* Убираем пунктирные / фоновые элементы */
+.pdf-mode .page::before,
+.pdf-mode .page::after {
+    display: none !important;
+}
+
+/* Немного отступа снизу, чтобы ничего не обрезалось */
+.pdf-mode .page {
+    padding-bottom: 25px !important;
+}
+
+/* НЕ НУЖНЫЕ КНОПКИ В PDF */
+.pdf-mode .add-row-btn,
+.pdf-mode .add-season-btn,
+.pdf-mode .career-add-btn,
+.pdf-mode .career-actions {
+    display: none !important;
+}
+
+/* УБИРАЕМ ВСЕ ПСЕВДОЭЛЕМЕНТЫ */
+.pdf-mode *::before,
+.pdf-mode *::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* УБИРАЕМ МОЛОЧНЫЙ ФОН */
+.pdf-mode .page-1,
+.pdf-mode .page-1 *,
+.pdf-mode {
+    opacity: 1 !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+    background-blend-mode: normal !important;
+}
+
+/* УБИРАЕМ BACKDROP BLUR */
+.pdf-mode * {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* КОРРЕКТНЫЙ ВИД ФОТО */
+.pdf-mode .player-photo {
+    opacity: 1 !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+}
+
+/* ============================
+   Career Table — Final Style
+   (единый Montserrat, правильная плотность)
+============================ */
+
+/* Общий стиль ячеек таблицы */
+.career-row .table-input {
+    font-family: 'Montserrat', sans-serif !important;
+    font-weight: 500 !important;
+    font-size: 12px !important;   /* уменьшено на 2 пункта */
+    line-height: 1.35 !important;  /* чтобы не срезало хвостики */
+
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+    border: none !important;
+    background: transparent !important;
+
+    white-space: normal !important;
+    overflow: visible !important;
+
+    height: auto !important;
+    min-height: 32px !important;      /* было 24px */
+}
+
+/* Заголовки таблицы */
+.career-table th {
+    font-family: 'Montserrat', sans-serif !important;
+    font-weight: 600 !important;
+    font-size: 10px !important;    /* уменьшено на 2 пункта */
+    letter-spacing: 0.2px;
+}
+
+/* Ширина столбца Клуб */
+.career-table td:nth-child(2),
+.career-table th:nth-child(2) {
+    width: 27% !important;
+}
+
+
+/* ===== Хронология карьеры — столбец "Достижения" ===== */
+
+/* 6-й столбец — Достижения / Achievements */
+.career-table th:nth-child(6),
+.career-table td:nth-child(6) {
+    width: 32% !important;          /* реально расширяем нужную колонку */
+}
+
+/* Поле внутри 6-й колонки */
+.career-table td:nth-child(6) .table-input {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 100% !important;
+    white-space: normal !important;
+}
+
+/* В PDF-режиме делаем текст чуть меньше и даём запас справа,
+   чтобы последняя буква точно не резалась */
+.pdf-mode .career-table td:nth-child(6) .table-input {
+    font-size: 10px !important;
+    padding-right: 10px !important;
+    white-space: normal !important;
+}
+
+/* PDF MODE — ещё компактнее */
+.pdf-mode .career-row .table-input {
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+}
+
+/* ===========================================
+   VIDEO COVER — PREMIUM STYLE (HTML + PDF)
+=========================================== */
+
+.video-cover {
+    position: relative;
+    width: 100%;
+    height: 280px;
+
+    border-radius: 18px;
+    overflow: hidden;
+
+    background: #1e293b;
+    display: none; /* скрыто в HTML, показывается в PDF */
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+}
+
+.video-cover-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.82);
+}
+
+.video-cover-play {
+    position: absolute;
+    font-size: 64px;
+    color: white;
+    opacity: 0.9;
+    text-shadow: 0px 4px 15px rgba(0,0,0,0.35);
+    pointer-events: none;
+    transition: transform .25s ease, opacity .25s ease;
+}
+
+.video-cover:hover .video-cover-play {
+    transform: scale(1.08);
+    opacity: 1;
+}
+
+/* PDF / PREVIEW — показываем обложку, скрываем загрузку */
+.pdf-mode #videoCover {
+    display: flex !important;
+}
+
+.pdf-mode #highlightsFile,
+.pdf-mode #highlightsUrl,
+.pdf-mode .video-upload-btn,
+.pdf-mode .video-thumbnail-change,
+.pdf-mode #highlightsVideo {
+    display: none !important;
+}
+
+/* ===== Preview Modal ===== */
+.preview-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 10000;
+    overflow-y: auto;
+    padding: var(--space-xl);
+    box-sizing: border-box;
+}
+
+.preview-modal-content {
+    background: var(--color-bg);
+    border-radius: var(--radius-xl);
+    max-width: 100%;
+    margin: 0 auto;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    max-height: 95vh;
+}
+
+.preview-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-lg) var(--space-xl);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg-alt);
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+
+.preview-modal-header h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--color-primary);
+}
+
+.preview-close-btn {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    transition: all 0.2s ease;
+}
+
+.preview-close-btn:hover {
+    background: var(--color-border-light);
+    color: var(--color-text);
+}
+
+.preview-modal-body {
+    padding: var(--space-xl);
+    overflow-y: auto;
+    flex: 1;
+    background: var(--color-bg);
+}
+
+.preview-modal-body #preview-portfolio-container {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+}
+
+.preview-modal-body .page {
+    margin-bottom: var(--space-xl);
+    box-shadow: var(--shadow-md);
+}
+
+.preview-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-md);
+    padding: var(--space-lg) var(--space-xl);
+    border-top: 1px solid var(--color-border);
+    background: var(--color-bg-alt);
+    border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+}
+
+/* Loading state for inputs */
+.editable-input.loading {
+    background: linear-gradient(90deg, var(--color-bg) 25%, var(--color-border-light) 50%, var(--color-bg) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ============================================
+   1. Голубые/синие градиенты вместо бирюзы
+============================================ */
+
+/* Акцентные линии */
+.accent-line {
+    background: linear-gradient(to right, #4A90E2, #003E8C) !important;
+}
+
+/* Градиенты рамок */
+.photo-frame {
+    background: linear-gradient(135deg, #4A90E2, #003E8C) !important;
+    border: 5px solid transparent !important;
+}
+
+/* Акцентные бейджи */
+.season-badge,
+.season-badge.current {
+    background: linear-gradient(90deg, #4A90E2, #003E8C) !important;
+}
+
+/* Blue shadow style for cards */
+.stat-card.highlight {
+    box-shadow: 0 0 20px rgba(60, 120, 210, 0.25) !important;
+}
+
+/* ============================================
+   2. Фотография — округлые края
+   Работает и в HTML, и в PDF
+============================================ */
+
+.photo-frame {
+    border-radius: 20px !important;
+    overflow: hidden !important; /* важно для PDF и HTML */
+}
+
+.player-photo {
+    width: 100%;
+    height: auto !important;
+    border-radius: 20px !important; /* работает в PDF */
+    object-fit: cover !important;
+    display: block;
+}
+
+/* ============================================
+   3. Фото не растягивать по высоте
+============================================ */
+
+.photo-container {
+    height: auto !important;
+}
+
+.player-photo {
+    max-height: 100% !important;
+    object-fit: cover !important; /* не растягивает лицо */
+    object-position: top center;  /* красиво кадрирует */
+}
+
+/* ============================================
+   4. PDF-режим: фото тоже круглое + не тянется
+============================================ */
+
+.pdf-mode .player-photo {
+    border-radius: 20px !important;
+    height: auto !important;
+    max-height: 100% !important;
+    object-fit: cover !important;
+}
+
+.pdf-mode .photo-frame {
+    border-radius: 20px !important;
+    overflow: hidden !important;
+}
+
+/* ============================================
+   1. Номер раздела (01)
+============================================ */
+.section-number {
+    background: linear-gradient(135deg, #4A90E2, #003E8C) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+
+/* ============================================
+   2. Блоки сезонов (Previous / Current)
+============================================ */
+.season-card, 
+.season-card.current,
+.season-card.previous {
+    background: linear-gradient(90deg, #4A90E2, #003E8C) !important;
+}
+
+.season-badge,
+.season-status {
+    background: linear-gradient(135deg, #4A90E2, #003E8C) !important;
+    color: white !important;
+}
+
+/* ============================================
+   3. Градиенты статистических карточек
+============================================ */
+.stat-block {
+    background: linear-gradient(135deg, #4A90E2 0%, #003E8C 100%) !important;
+    border-radius: 14px !important;
+}
+
+.stat-block .value {
+    color: #ffffff !important;
+}
+
+.stat-block .label {
+    color: #e2e7ff !important;
+}
+
+/* ============================================
+   4. Удаляем бирюзу из рамок
+============================================ */
+.photo-frame {
+    border: 6px solid transparent;
+    background: linear-gradient(135deg, #4A90E2, #003E8C) border-box !important;
+}
+
+/* ============================================
+   5. Паутинка / радар (Radar Chart)
+============================================ */
+svg.radar-chart polygon {
+    fill: rgba(74, 144, 226, 0.25) !important; /* голубая прозрачная заливка */
+}
+
+svg.radar-chart polyline {
+    stroke: #4A90E2 !important; /* голубая линия */
+}
+
+svg.radar-chart circle {
+    fill: #003E8C !important; /* тёмно-синие точки */
+}
+
+/* ============================================
+   6. Кнопки управления (если есть бирюза)
+============================================ */
+.btn-primary,
+.btn.btn-primary,
+button.btn-primary {
+    background: linear-gradient(135deg, #4A90E2, #003E8C) !important;
+    color: #fff !important;
+    border: none !important;
+}
+
+/* ============================================
+   7. Круглые углы фотографии и отсутствие растяжения
+============================================ */
+.player-photo {
+    width: 100%;
+    height: auto !important;
+    border-radius: 22px !important;
+    object-fit: cover !important;
+    object-position: top center !important;
+}
+
+.photo-frame {
+    overflow: hidden !important;
+    border-radius: 22px !important;
+}
+
+/* В PDF-режиме тоже */
+.pdf-mode .player-photo {
+    border-radius: 22px !important;
+}
+
+/* ============================================
+   8. Бирюзовые тени заменяем на синие
+============================================ */
+.card,
+.block,
+.container-box {
+    box-shadow: 0 4px 20px rgba(0, 62, 140, 0.15) !important;
+}
+
+/* ============================================
+   9. Удаляем ВСЕ бирюзовые акценты
+============================================ */
+* {
+    --main-accent: #4A90E2 !important;
+    --secondary-accent: #003E8C !important;
+}
+
+/* Убираем любые старые бирюзовые переменные */
+:root {
+    --teal: #4A90E2 !important;
+    --cyan: #4A90E2 !important;
+}
+
+/* ============================================================
+   MANCHESTER CITY — GLOBAL DESIGN SYSTEM
+   Clean, premium, minimalistic
+============================================================ */
+
+/* -------- GLOBAL BACKGROUND ---------- */
+body {
+    background: #F7F9FA !important;
+    color: #001838 !important;
+    font-family: 'Inter', 'Montserrat', Arial, sans-serif !important;
+}
+
+/* -------- SECTION TITLES (01 Player Profile) ---------- */
+.section-number {
+    font-weight: 700;
+    background: linear-gradient(135deg, #6CABDD, #003E8C) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+
+.section-title {
+    font-weight: 800 !important;
+    color: #001838 !important;
+}
+
+/* -------- PHOTO FRAME ---------- */
+.photo-frame {
+    border-radius: 22px !important;
+    border: 6px solid transparent;
+    background: linear-gradient(135deg, #6CABDD, #003E8C) border-box !important;
+    overflow: hidden !important;
+    box-shadow: 0 4px 20px rgba(0, 24, 56, 0.1) !important;
+}
+
+.player-photo {
+    width: 100%;
+    height: auto !important;
+    border-radius: 22px !important;
+    object-fit: cover !important;
+}
+
+/* -------- INPUTS / FIELDS ---------- */
+.editable-input, input, select {
+    background: #ffffff !important;
+    border: 1px solid #DDE3EA !important;
+    border-radius: 12px !important;
+    color: #001838 !important;
+    box-shadow: 0 2px 6px rgba(0, 24, 56, 0.05) !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+}
+
+/* Hover/Focus */
+.editable-input:hover, input:hover, select:hover {
+    border-color: #6CABDD !important;
+}
+
+.editable-input:focus, input:focus, select:focus {
+    outline: none !important;
+    border-color: #4A90E2 !important;
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.3) !important;
+}
+
+/* -------- BUTTONS ---------- */
+button, .btn {
+    background: linear-gradient(135deg, #6CABDD, #003E8C) !important;
+    border: none !important;
+    color: #ffffff !important;
+    border-radius: 12px !important;
+    padding: 12px 20px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.4px;
+    box-shadow: 0 4px 12px rgba(0, 24, 56, 0.15) !important;
+}
+
+/* -------- SEASON CARDS ---------- */
+.season-card {
+    background: linear-gradient(90deg, #6CABDD, #003E8C) !important;
+    color: white !important;
+    border-radius: 18px !important;
+    padding: 20px !important;
+    box-shadow: 0 4px 20px rgba(0, 24, 56, 0.15) !important;
+}
+
+.season-status {
+    background: rgba(255,255,255,0.2) !important;
+    color: white !important;
+    border-radius: 10px !important;
+    padding: 4px 12px;
+}
+
+/* -------- STAT BLOCKS ---------- */
+.stat-block {
+    background: #ffffff !important;
+    border-radius: 14px !important;
+    padding: 18px 12px !important;
+    border: 1px solid #DDE3EA !important;
+    box-shadow: 0 3px 12px rgba(0, 24, 56, 0.1) !important;
+}
+
+.stat-block .value {
+    color: #001838 !important;
+    font-weight: 700 !important;
+    font-size: 22px !important;
+}
+
+.stat-block .label {
+    color: #6CABDD !important;
+    font-size: 13px !important;
+}
+
+/* -------- CAREER TABLE ---------- */
+.career-table th {
+    color: #003E8C !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+}
+
+.career-table td {
+    color: #001838 !important;
+    font-size: 15px !important;
+}
+
+.career-table tr {
+    border-bottom: 1px solid #DDE3EA !important;
+}
+
+.career-table tr:last-child {
+    border-bottom: none !important;
+}
+
+/* Remove X icons in export */
+.pdf-mode .delete-row-btn {
+    display: none !important;
+}
+
+/* -------- RADAR CHART ---------- */
+svg.radar-chart polygon {
+    fill: rgba(108, 171, 221, 0.35) !important;
+}
+
+svg.radar-chart polyline {
+    stroke: #003E8C !important;
+    stroke-width: 3 !important;
+}
+
+svg.radar-chart circle {
+    fill: #4A90E2 !important;
+}
+
+/* -------- CARD CONTAINERS ---------- */
+.card, .info-block, .section-block {
+    background: white !important;
+    border-radius: 24px !important;
+    padding: 24px !important;
+    box-shadow: 0 4px 20px rgba(0, 24, 56, 0.12) !important;
+}
+
+/* -------- PDF MODE Polishing ---------- */
+.pdf-mode .section-block,
+.pdf-mode .card {
+    box-shadow: none !important;
+}
+
+/* ------------------------------
+   RANGE SLIDERS — Manchester City Style
+------------------------------ */
+
+input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 4px;
+    background: #E1E8F0 !important; /* светлый трек */
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    background: #4A90E2 !important; /* Sky Blue thumb */
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 2px 6px rgba(0, 24, 56, 0.2);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: #4A90E2 !important;
+    border-radius: 50%;
+    border: 3px solid #FFFFFF;
+}
+
+/* ------------------------------
+   SEASON CARDS — Manchester City gradient
+------------------------------ */
+
+.season-card {
+    background: linear-gradient(90deg, #6CABDD, #003E8C) !important;
+    border-radius: 24px !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 20px rgba(0, 24, 56, 0.2) !important;
+}
+
+.season-card .season-title {
+    color: #FFFFFF !important;
+}
+
+.season-status {
+    background: rgba(255,255,255,0.25) !important;
+    color: #FFFFFF !important;
+    border-radius: 10px;
+}
+
+/* ------------------------------
+   SECTION NUMBER (01, 02...) — Manchester City
+------------------------------ */
+
+.section-number {
+    font-weight: 700 !important;
+    background: linear-gradient(135deg, #6CABDD, #003E8C) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+
+/* FINAL FIX — Section numbers (01, 02, 03...) */
+/* Section numbers "01/02/03" — blue/white gradient */
+.section-number {
+    background: linear-gradient(90deg, #FFFFFF 0%, #6CABDD 55%, #003E8C 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    color: transparent !important;      /* жёстко убираем остаточные цвета */
+}
+
+/* Page header number (01/02/03) — blue/white gradient */
+.page-header .page-number {
+    background: linear-gradient(90deg, #FFFFFF 0%, #6CABDD 55%, #003E8C 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    color: transparent !important;      /* жёстко убираем наследованный цвет */
+    opacity: 1 !important;              /* убираем полупрозрачность */
+}
+
+/* Foot Balance input — компактный и без переполнения */
+.foot-balance-input {
+    width: 100% !important;
+    font-size: 14px !important;          /* чуть меньше базового */
+    line-height: 1.25 !important;
+    padding-right: 10px !important;      /* запас справа, чтобы не резалось */
+    white-space: nowrap !important;      /* в одну строку */
+    overflow: hidden !important;
+    text-overflow: clip !important;
+}
+
+/* Slim frame around photo — looks lighter */
+.photo-frame {
+    border-radius: 18px !important;
+    padding: 6px !important;              /* было больше — делаем тоньше */
+    border: 3px solid transparent !important;
+    background: linear-gradient(135deg, #6CABDD, #003E8C) border-box !important;
+    overflow: hidden !important;
+    display: inline-block;
+    box-shadow: 0 4px 16px rgba(0, 24, 56, .12) !important;
+    height: auto !important;        /* подстраивается под изображение */
+}
+
+/* Фото — идеально вписанное */
+.player-photo {
+    border-radius: 14px !important;
+    width: 100%;
+    height: auto !important;
+    object-fit: cover !important;
+    display: block;
+}
+
+/* В PDF — те же пропорции */
+.pdf-mode .photo-frame {
+    padding: 6px !important;
+    border-width: 3px !important;
+}
+
+.pdf-mode .player-photo {
+    border-radius: 14px !important;
+    height: auto !important;
+}
+
+/* ============================================
+   FIX: Career History — убираем фоновую текстуру и исправляем кликабельность
+============================================ */
+
+/* FIX: Декоративный нижний фон таблицы */
+.career-history-background,
+.career-footer-pattern {
+    display: none !important;
+}
+
+.career-table-container::after {
+    display: none !important;
+}
+
+/* Выравниваем высоту блока Career History */
+.career-container,
+.career-section {
+    padding-bottom: 30px !important;
+    margin-bottom: 20px !important;
+    overflow: visible !important;
+}
+
+/* Делаем нижние input кликабельными */
+.career-table input,
+.career-table .editable-input,
+.career-row input {
+    position: relative !important;
+    z-index: 10 !important;
+}
+
+/* Фоновый слой не должен перекрывать input */
+.footer-pattern,
+.lower-background {
+    z-index: 0 !important;
+    pointer-events: none !important;
+}
+
+/* Гарантированный фикс для контейнера с треугольным фоном */
+.pattern-bg-footer {
+    height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    display: none !important;
+}
+
+/* ============================================
+   FIX: Skill values color и статичные слайдеры для PDF
+============================================ */
+
+/* Skill values (цифры справа) */
+.skill-input-group .skill-value {
+    color: #003E8C !important;   /* navy */
+    font-weight: 700;
+}
+
+/* На всякий случай перекрываем любые старые акценты */
+:root {
+    --main-accent: #4A90E2 !important;
+}
+
+.skill-input-group label,
+.stat-value,
+.value-accent {
+    color: #003E8C !important;
+}
+
+/* Статичный вид слайдера для ПДФ/предпросмотра */
+.slider-print {
+    display: none;
+    position: relative;
+    height: 6px;
+    border-radius: 4px;
+    background: #E1E8F0;
+}
+
+.slider-print-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    border-radius: 4px;
+    background: #4A90E2;
+}
+
+.slider-print-thumb {
+    position: absolute;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #4A90E2;
+    border: 3px solid #fff;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 2px 6px rgba(0, 24, 56, .2);
+}
+
+/* В pdf-mode скрываем живые range и показываем статические */
+.pdf-mode input[type="range"] {
+    display: none !important;
+}
+
+.pdf-mode .slider-print {
+    display: block !important;
+}
+
+/* Декоративный нижний фон не должен перекрывать клики */
+.page-footer .footer-pattern {
+    pointer-events: none !important;
+    z-index: 0 !important;
+}
+
+/* Паттерн снизу не должен заслонять таблицу */
+.footer-pattern {
+    pointer-events: none !important;
+    z-index: 0 !important;
+}
+
+/* Поднимем кликабельность контента карьеры */
+.career-section,
+.career-table-container,
+.career-table {
+    position: relative;
+    z-index: 1;
+}
+
+/* На время PDF/preview вообще уберём паттерн */
+.pdf-mode .footer-pattern {
+    display: none !important;
+}
+
+.career-table-container {
+    padding-bottom: 24px;
+}
+
+/* Приведём спиннер у number-inputs к единому стилю */
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* ============================================
+   FIX: Season blocks и page numbers — City palette
+============================================ */
+
+/* Экран (HTML): оставляем градиент белый→голубой→синий */
+.page-header .page-number {
+    background: linear-gradient(90deg, #FFF 0%, #6CABDD 55%, #003E8C 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    color: transparent !important;
+}
+
+/* PDF/Preview: рисуем цифру обычным цветом (без градиента),
+   чтобы хтмл2канвас не «терял» символ и не рисовал плашку */
+.pdf-mode .page-header .page-number {
+    background: none !important;
+    -webkit-text-fill-color: #003E8C !important;
+    color: #003E8C !important;
+    opacity: 1 !important;
+}
+
+/* Season blocks — City palette */
+/* Блок предыдущего сезона — светлый, читаемый */
+.flash-stats.previous-season {
+    background: linear-gradient(135deg, #4F6AA3 0%, #263B69 100%) !important; /* светлее */
+    box-shadow: 0 10px 36px rgba(38, 59, 105, .24) !important;
+}
+
+.flash-stats.previous-season,
+.flash-stats.previous-season .season-title,
+.flash-stats.previous-season .stat-label,
+.flash-stats.previous-season .season-badge {
+    color: #FFFFFF !important;
+}
+
+.flash-stats.current-season {
+    /* фирменный голубой → тёмно-синий */
+    background: linear-gradient(135deg, #6CABDD 0%, #003E8C 100%) !important;
+    box-shadow: 0 10px 40px rgba(0, 62, 140, .25) !important;
+}
+
+/* Светлые плашки «текущий / предыдущий» — читаемость на новых фонах */
+.flash-stats .season-badge {
+    background: rgba(255, 255, 255, .22) !important;
+    color: #FFFFFF !important;
+    border-radius: 10px !important;
+}
+
+.flash-stats .season-badge.current {
+    background: rgba(255, 255, 255, .28) !important;
+    color: #FFFFFF !important;
+}
+
+/* Подсветка «ключевых» карточек внутри сезона — без бирюзы */
+.stat-card.highlight {
+    background: rgba(108, 171, 221, .25) !important; /* soft sky-blue */
+}
+
+
+
+/* ============================================
+   QR-��� ��� �����
+============================================ */
+/* ============================================
+   QR-код для видео (старые стили - заменены)
+============================================ */
+.qr-wrapper {
+    margin-top: 16px;
+    display: flex;
+    justify-content: flex-start;
+}
+
+#videoQrCanvas {
+    width: 140px !important;
+    height: 140px !important;
+    image-rendering: pixelated;
+    border: 4px solid #E2E8F0;
+    border-radius: 12px;
+}
+
+/* ============================================
+   Задача 25: Двухколоночный лэйаут видео + QR
+============================================ */
+/* Контейнер двухколоночный */
+.video-and-qr {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    margin-top: 20px;
+}
+
+/* Левая часть — уменьшаем ширину */
+.video-left {
+    flex: 1;
+    max-width: 65%;
+}
+
+/* Видео уменьшаем - только для video-left */
+.video-left #highlightsPreview,
+.video-left .video-preview {
+    width: 100%;
+    height: 260px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1E3A5F, #2D5A87);
+    position: relative;
+}
+
+/* QR справа */
+.qr-right {
+    width: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding-top: 10px;
+}
+
+/* QR контейнер */
+#videoQrContainer {
+    width: 150px;
+    height: 150px;
+    padding: 10px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* QR canvas внутри контейнера */
+#videoQrContainer canvas {
+    width: 130px !important;
+    height: 130px !important;
+    image-rendering: pixelated;
+}
+
+/* Старый стиль для обратной совместимости */
+#videoQrCanvas {
+    width: 150px !important;
+    height: 150px !important;
+    padding: 10px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    image-rendering: pixelated;
+    border: none !important;
+}
+
+/* Мотивационный текст */
+.qr-motivation {
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    line-height: 1.3;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.qr-motivation.visible {
+    opacity: 1;
+}
+
+.qr-motivation .sub {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+}
+
+/* Стили для video-description */
+.video-description {
+    margin-top: 16px;
+}
+
+.video-description h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: 8px;
+}
+
+.video-description p {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 12px;
+}
+
+.video-description .video-url-input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+}
+
+.video-description .blue-btn {
+    width: 100%;
+    padding: 10px 16px;
+    background: linear-gradient(135deg, #6CABDD 0%, #003E8C 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.video-description .blue-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(108, 171, 221, 0.3);
+}
+
+/* Скрываем кнопку "Загрузить файл" в предпросмотре PDF */
+.pdf-mode .video-description .blue-btn,
+.pdf-mode .video-description input[type="file"] {
+    display: none !important;
+}
